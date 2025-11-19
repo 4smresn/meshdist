@@ -53,10 +53,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/f/cuda-project/test
+CMAKE_SOURCE_DIR = /home/f/cuda-project/mesh-dist
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/f/cuda-project/test/build
+CMAKE_BINARY_DIR = /home/f/cuda-project/mesh-dist/build
 
 # Include any dependencies generated for this target.
 include CMakeFiles/meshDistCPU.dir/depend.make
@@ -70,116 +70,116 @@ include CMakeFiles/meshDistCPU.dir/progress.make
 include CMakeFiles/meshDistCPU.dir/flags.make
 
 CMakeFiles/meshDistCPU.dir/src/obj-viewer.cpp.o: CMakeFiles/meshDistCPU.dir/flags.make
-CMakeFiles/meshDistCPU.dir/src/obj-viewer.cpp.o: /home/f/cuda-project/test/src/obj-viewer.cpp
+CMakeFiles/meshDistCPU.dir/src/obj-viewer.cpp.o: /home/f/cuda-project/mesh-dist/src/obj-viewer.cpp
 CMakeFiles/meshDistCPU.dir/src/obj-viewer.cpp.o: CMakeFiles/meshDistCPU.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/f/cuda-project/test/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/meshDistCPU.dir/src/obj-viewer.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/meshDistCPU.dir/src/obj-viewer.cpp.o -MF CMakeFiles/meshDistCPU.dir/src/obj-viewer.cpp.o.d -o CMakeFiles/meshDistCPU.dir/src/obj-viewer.cpp.o -c /home/f/cuda-project/test/src/obj-viewer.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/f/cuda-project/mesh-dist/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/meshDistCPU.dir/src/obj-viewer.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/meshDistCPU.dir/src/obj-viewer.cpp.o -MF CMakeFiles/meshDistCPU.dir/src/obj-viewer.cpp.o.d -o CMakeFiles/meshDistCPU.dir/src/obj-viewer.cpp.o -c /home/f/cuda-project/mesh-dist/src/obj-viewer.cpp
 
 CMakeFiles/meshDistCPU.dir/src/obj-viewer.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/meshDistCPU.dir/src/obj-viewer.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/f/cuda-project/test/src/obj-viewer.cpp > CMakeFiles/meshDistCPU.dir/src/obj-viewer.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/f/cuda-project/mesh-dist/src/obj-viewer.cpp > CMakeFiles/meshDistCPU.dir/src/obj-viewer.cpp.i
 
 CMakeFiles/meshDistCPU.dir/src/obj-viewer.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/meshDistCPU.dir/src/obj-viewer.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/f/cuda-project/test/src/obj-viewer.cpp -o CMakeFiles/meshDistCPU.dir/src/obj-viewer.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/f/cuda-project/mesh-dist/src/obj-viewer.cpp -o CMakeFiles/meshDistCPU.dir/src/obj-viewer.cpp.s
 
 CMakeFiles/meshDistCPU.dir/src/cmodel.cpp.o: CMakeFiles/meshDistCPU.dir/flags.make
-CMakeFiles/meshDistCPU.dir/src/cmodel.cpp.o: /home/f/cuda-project/test/src/cmodel.cpp
+CMakeFiles/meshDistCPU.dir/src/cmodel.cpp.o: /home/f/cuda-project/mesh-dist/src/cmodel.cpp
 CMakeFiles/meshDistCPU.dir/src/cmodel.cpp.o: CMakeFiles/meshDistCPU.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/f/cuda-project/test/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/meshDistCPU.dir/src/cmodel.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/meshDistCPU.dir/src/cmodel.cpp.o -MF CMakeFiles/meshDistCPU.dir/src/cmodel.cpp.o.d -o CMakeFiles/meshDistCPU.dir/src/cmodel.cpp.o -c /home/f/cuda-project/test/src/cmodel.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/f/cuda-project/mesh-dist/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/meshDistCPU.dir/src/cmodel.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/meshDistCPU.dir/src/cmodel.cpp.o -MF CMakeFiles/meshDistCPU.dir/src/cmodel.cpp.o.d -o CMakeFiles/meshDistCPU.dir/src/cmodel.cpp.o -c /home/f/cuda-project/mesh-dist/src/cmodel.cpp
 
 CMakeFiles/meshDistCPU.dir/src/cmodel.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/meshDistCPU.dir/src/cmodel.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/f/cuda-project/test/src/cmodel.cpp > CMakeFiles/meshDistCPU.dir/src/cmodel.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/f/cuda-project/mesh-dist/src/cmodel.cpp > CMakeFiles/meshDistCPU.dir/src/cmodel.cpp.i
 
 CMakeFiles/meshDistCPU.dir/src/cmodel.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/meshDistCPU.dir/src/cmodel.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/f/cuda-project/test/src/cmodel.cpp -o CMakeFiles/meshDistCPU.dir/src/cmodel.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/f/cuda-project/mesh-dist/src/cmodel.cpp -o CMakeFiles/meshDistCPU.dir/src/cmodel.cpp.s
 
 CMakeFiles/meshDistCPU.dir/src/crigid.cpp.o: CMakeFiles/meshDistCPU.dir/flags.make
-CMakeFiles/meshDistCPU.dir/src/crigid.cpp.o: /home/f/cuda-project/test/src/crigid.cpp
+CMakeFiles/meshDistCPU.dir/src/crigid.cpp.o: /home/f/cuda-project/mesh-dist/src/crigid.cpp
 CMakeFiles/meshDistCPU.dir/src/crigid.cpp.o: CMakeFiles/meshDistCPU.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/f/cuda-project/test/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/meshDistCPU.dir/src/crigid.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/meshDistCPU.dir/src/crigid.cpp.o -MF CMakeFiles/meshDistCPU.dir/src/crigid.cpp.o.d -o CMakeFiles/meshDistCPU.dir/src/crigid.cpp.o -c /home/f/cuda-project/test/src/crigid.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/f/cuda-project/mesh-dist/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/meshDistCPU.dir/src/crigid.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/meshDistCPU.dir/src/crigid.cpp.o -MF CMakeFiles/meshDistCPU.dir/src/crigid.cpp.o.d -o CMakeFiles/meshDistCPU.dir/src/crigid.cpp.o -c /home/f/cuda-project/mesh-dist/src/crigid.cpp
 
 CMakeFiles/meshDistCPU.dir/src/crigid.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/meshDistCPU.dir/src/crigid.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/f/cuda-project/test/src/crigid.cpp > CMakeFiles/meshDistCPU.dir/src/crigid.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/f/cuda-project/mesh-dist/src/crigid.cpp > CMakeFiles/meshDistCPU.dir/src/crigid.cpp.i
 
 CMakeFiles/meshDistCPU.dir/src/crigid.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/meshDistCPU.dir/src/crigid.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/f/cuda-project/test/src/crigid.cpp -o CMakeFiles/meshDistCPU.dir/src/crigid.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/f/cuda-project/mesh-dist/src/crigid.cpp -o CMakeFiles/meshDistCPU.dir/src/crigid.cpp.s
 
 CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui.cpp.o: CMakeFiles/meshDistCPU.dir/flags.make
-CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui.cpp.o: /home/f/cuda-project/test/inc/IMGUI/imgui.cpp
+CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui.cpp.o: /home/f/cuda-project/mesh-dist/inc/IMGUI/imgui.cpp
 CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui.cpp.o: CMakeFiles/meshDistCPU.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/f/cuda-project/test/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui.cpp.o -MF CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui.cpp.o.d -o CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui.cpp.o -c /home/f/cuda-project/test/inc/IMGUI/imgui.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/f/cuda-project/mesh-dist/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui.cpp.o -MF CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui.cpp.o.d -o CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui.cpp.o -c /home/f/cuda-project/mesh-dist/inc/IMGUI/imgui.cpp
 
 CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/f/cuda-project/test/inc/IMGUI/imgui.cpp > CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/f/cuda-project/mesh-dist/inc/IMGUI/imgui.cpp > CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui.cpp.i
 
 CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/f/cuda-project/test/inc/IMGUI/imgui.cpp -o CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/f/cuda-project/mesh-dist/inc/IMGUI/imgui.cpp -o CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui.cpp.s
 
 CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_draw.cpp.o: CMakeFiles/meshDistCPU.dir/flags.make
-CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_draw.cpp.o: /home/f/cuda-project/test/inc/IMGUI/imgui_draw.cpp
+CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_draw.cpp.o: /home/f/cuda-project/mesh-dist/inc/IMGUI/imgui_draw.cpp
 CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_draw.cpp.o: CMakeFiles/meshDistCPU.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/f/cuda-project/test/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_draw.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_draw.cpp.o -MF CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_draw.cpp.o.d -o CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_draw.cpp.o -c /home/f/cuda-project/test/inc/IMGUI/imgui_draw.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/f/cuda-project/mesh-dist/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_draw.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_draw.cpp.o -MF CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_draw.cpp.o.d -o CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_draw.cpp.o -c /home/f/cuda-project/mesh-dist/inc/IMGUI/imgui_draw.cpp
 
 CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_draw.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_draw.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/f/cuda-project/test/inc/IMGUI/imgui_draw.cpp > CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_draw.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/f/cuda-project/mesh-dist/inc/IMGUI/imgui_draw.cpp > CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_draw.cpp.i
 
 CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_draw.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_draw.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/f/cuda-project/test/inc/IMGUI/imgui_draw.cpp -o CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_draw.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/f/cuda-project/mesh-dist/inc/IMGUI/imgui_draw.cpp -o CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_draw.cpp.s
 
 CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_tables.cpp.o: CMakeFiles/meshDistCPU.dir/flags.make
-CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_tables.cpp.o: /home/f/cuda-project/test/inc/IMGUI/imgui_tables.cpp
+CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_tables.cpp.o: /home/f/cuda-project/mesh-dist/inc/IMGUI/imgui_tables.cpp
 CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_tables.cpp.o: CMakeFiles/meshDistCPU.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/f/cuda-project/test/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_tables.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_tables.cpp.o -MF CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_tables.cpp.o.d -o CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_tables.cpp.o -c /home/f/cuda-project/test/inc/IMGUI/imgui_tables.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/f/cuda-project/mesh-dist/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_tables.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_tables.cpp.o -MF CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_tables.cpp.o.d -o CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_tables.cpp.o -c /home/f/cuda-project/mesh-dist/inc/IMGUI/imgui_tables.cpp
 
 CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_tables.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_tables.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/f/cuda-project/test/inc/IMGUI/imgui_tables.cpp > CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_tables.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/f/cuda-project/mesh-dist/inc/IMGUI/imgui_tables.cpp > CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_tables.cpp.i
 
 CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_tables.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_tables.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/f/cuda-project/test/inc/IMGUI/imgui_tables.cpp -o CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_tables.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/f/cuda-project/mesh-dist/inc/IMGUI/imgui_tables.cpp -o CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_tables.cpp.s
 
 CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_widgets.cpp.o: CMakeFiles/meshDistCPU.dir/flags.make
-CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_widgets.cpp.o: /home/f/cuda-project/test/inc/IMGUI/imgui_widgets.cpp
+CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_widgets.cpp.o: /home/f/cuda-project/mesh-dist/inc/IMGUI/imgui_widgets.cpp
 CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_widgets.cpp.o: CMakeFiles/meshDistCPU.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/f/cuda-project/test/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_widgets.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_widgets.cpp.o -MF CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_widgets.cpp.o.d -o CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_widgets.cpp.o -c /home/f/cuda-project/test/inc/IMGUI/imgui_widgets.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/f/cuda-project/mesh-dist/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_widgets.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_widgets.cpp.o -MF CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_widgets.cpp.o.d -o CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_widgets.cpp.o -c /home/f/cuda-project/mesh-dist/inc/IMGUI/imgui_widgets.cpp
 
 CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_widgets.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_widgets.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/f/cuda-project/test/inc/IMGUI/imgui_widgets.cpp > CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_widgets.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/f/cuda-project/mesh-dist/inc/IMGUI/imgui_widgets.cpp > CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_widgets.cpp.i
 
 CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_widgets.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_widgets.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/f/cuda-project/test/inc/IMGUI/imgui_widgets.cpp -o CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_widgets.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/f/cuda-project/mesh-dist/inc/IMGUI/imgui_widgets.cpp -o CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_widgets.cpp.s
 
 CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_impl_opengl3.cpp.o: CMakeFiles/meshDistCPU.dir/flags.make
-CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_impl_opengl3.cpp.o: /home/f/cuda-project/test/inc/IMGUI/imgui_impl_opengl3.cpp
+CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_impl_opengl3.cpp.o: /home/f/cuda-project/mesh-dist/inc/IMGUI/imgui_impl_opengl3.cpp
 CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_impl_opengl3.cpp.o: CMakeFiles/meshDistCPU.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/f/cuda-project/test/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_impl_opengl3.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_impl_opengl3.cpp.o -MF CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_impl_opengl3.cpp.o.d -o CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_impl_opengl3.cpp.o -c /home/f/cuda-project/test/inc/IMGUI/imgui_impl_opengl3.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/f/cuda-project/mesh-dist/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_impl_opengl3.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_impl_opengl3.cpp.o -MF CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_impl_opengl3.cpp.o.d -o CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_impl_opengl3.cpp.o -c /home/f/cuda-project/mesh-dist/inc/IMGUI/imgui_impl_opengl3.cpp
 
 CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_impl_opengl3.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_impl_opengl3.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/f/cuda-project/test/inc/IMGUI/imgui_impl_opengl3.cpp > CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_impl_opengl3.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/f/cuda-project/mesh-dist/inc/IMGUI/imgui_impl_opengl3.cpp > CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_impl_opengl3.cpp.i
 
 CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_impl_opengl3.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_impl_opengl3.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/f/cuda-project/test/inc/IMGUI/imgui_impl_opengl3.cpp -o CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_impl_opengl3.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/f/cuda-project/mesh-dist/inc/IMGUI/imgui_impl_opengl3.cpp -o CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_impl_opengl3.cpp.s
 
 # Object files for target meshDistCPU
 meshDistCPU_OBJECTS = \
@@ -206,13 +206,14 @@ bin/meshDistCPU: CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui_impl_opengl3.cpp.o
 bin/meshDistCPU: CMakeFiles/meshDistCPU.dir/build.make
 bin/meshDistCPU: /usr/lib/x86_64-linux-gnu/libglut.so
 bin/meshDistCPU: /usr/lib/x86_64-linux-gnu/libdl.a
-bin/meshDistCPU: /usr/local/cuda-12.5/targets/x86_64-linux/lib/libcudart.so
+bin/meshDistCPU: /usr/local/cuda-13.0/targets/x86_64-linux/lib/libcudart.so
 bin/meshDistCPU: /usr/lib/x86_64-linux-gnu/libGLX.so
 bin/meshDistCPU: /usr/lib/x86_64-linux-gnu/libOpenGL.so
+bin/meshDistCPU: /usr/lib/x86_64-linux-gnu/libXi.so
 bin/meshDistCPU: /usr/lib/gcc/x86_64-linux-gnu/13/libgomp.so
 bin/meshDistCPU: /usr/lib/x86_64-linux-gnu/libpthread.a
 bin/meshDistCPU: CMakeFiles/meshDistCPU.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/f/cuda-project/test/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Linking CXX executable bin/meshDistCPU"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/f/cuda-project/mesh-dist/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Linking CXX executable bin/meshDistCPU"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/meshDistCPU.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.
@@ -224,6 +225,6 @@ CMakeFiles/meshDistCPU.dir/clean:
 .PHONY : CMakeFiles/meshDistCPU.dir/clean
 
 CMakeFiles/meshDistCPU.dir/depend:
-	cd /home/f/cuda-project/test/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/f/cuda-project/test /home/f/cuda-project/test /home/f/cuda-project/test/build /home/f/cuda-project/test/build /home/f/cuda-project/test/build/CMakeFiles/meshDistCPU.dir/DependInfo.cmake "--color=$(COLOR)"
+	cd /home/f/cuda-project/mesh-dist/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/f/cuda-project/mesh-dist /home/f/cuda-project/mesh-dist /home/f/cuda-project/mesh-dist/build /home/f/cuda-project/mesh-dist/build /home/f/cuda-project/mesh-dist/build/CMakeFiles/meshDistCPU.dir/DependInfo.cmake "--color=$(COLOR)"
 .PHONY : CMakeFiles/meshDistCPU.dir/depend
 

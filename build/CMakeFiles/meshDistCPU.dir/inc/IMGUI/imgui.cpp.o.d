@@ -1,6 +1,7 @@
 CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui.cpp.o: \
- /home/f/cuda-project/test/inc/IMGUI/imgui.cpp /usr/include/stdc-predef.h \
- /home/f/cuda-project/meshDist-overlay/linux_compat.h \
+ /home/f/cuda-project/mesh-dist/inc/IMGUI/imgui.cpp \
+ /usr/include/stdc-predef.h \
+ /home/f/cuda-project/mesh-dist/src/linux_compat.h \
  /usr/include/c++/13/chrono /usr/include/c++/13/bits/requires_hosted.h \
  /usr/include/x86_64-linux-gnu/c++/13/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/13/bits/os_defines.h \
@@ -44,15 +45,15 @@ CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui.cpp.o: \
  /usr/include/c++/13/ext/numeric_traits.h \
  /usr/include/c++/13/bits/cpp_type_traits.h \
  /usr/include/c++/13/ext/type_traits.h \
- /home/f/cuda-project/test/inc/IMGUI/imgui.h \
- /home/f/cuda-project/test/inc/IMGUI/imconfig.h \
+ /home/f/cuda-project/mesh-dist/inc/IMGUI/imgui.h \
+ /home/f/cuda-project/mesh-dist/inc/IMGUI/imconfig.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/float.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdarg.h /usr/include/string.h \
  /usr/include/strings.h \
  /usr/include/x86_64-linux-gnu/bits/strings_fortified.h \
  /usr/include/x86_64-linux-gnu/bits/string_fortified.h \
  /usr/include/assert.h \
- /home/f/cuda-project/test/inc/IMGUI/imgui_internal.h \
+ /home/f/cuda-project/mesh-dist/inc/IMGUI/imgui_internal.h \
  /usr/include/stdio.h /usr/include/x86_64-linux-gnu/bits/types/__fpos_t.h \
  /usr/include/x86_64-linux-gnu/bits/types/__mbstate_t.h \
  /usr/include/x86_64-linux-gnu/bits/types/__fpos64_t.h \
@@ -226,4 +227,4 @@ CMakeFiles/meshDistCPU.dir/inc/IMGUI/imgui.cpp.o: \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/prfchwintrin.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/keylockerintrin.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/amxfp16intrin.h \
- /home/f/cuda-project/test/inc/IMGUI/imstb_textedit.h
+ /home/f/cuda-project/mesh-dist/inc/IMGUI/imstb_textedit.h

@@ -53,10 +53,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/f/cuda-project/test
+CMAKE_SOURCE_DIR = /home/f/cuda-project/mesh-dist
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/f/cuda-project/test/build
+CMAKE_BINARY_DIR = /home/f/cuda-project/mesh-dist/build
 
 # Utility rule file for copy_data.
 
@@ -67,8 +67,8 @@ include CMakeFiles/copy_data.dir/compiler_depend.make
 include CMakeFiles/copy_data.dir/progress.make
 
 CMakeFiles/copy_data:
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/home/f/cuda-project/test/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Copying runtime data/ folder"
-	/usr/bin/cmake -E copy_directory /home/f/cuda-project/test/data /home/f/cuda-project/test/build/data
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/home/f/cuda-project/mesh-dist/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Copying runtime data/ folder"
+	/usr/bin/cmake -E copy_directory /home/f/cuda-project/mesh-dist/data /home/f/cuda-project/mesh-dist/build/data
 
 copy_data: CMakeFiles/copy_data
 copy_data: CMakeFiles/copy_data.dir/build.make
@@ -83,6 +83,6 @@ CMakeFiles/copy_data.dir/clean:
 .PHONY : CMakeFiles/copy_data.dir/clean
 
 CMakeFiles/copy_data.dir/depend:
-	cd /home/f/cuda-project/test/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/f/cuda-project/test /home/f/cuda-project/test /home/f/cuda-project/test/build /home/f/cuda-project/test/build /home/f/cuda-project/test/build/CMakeFiles/copy_data.dir/DependInfo.cmake "--color=$(COLOR)"
+	cd /home/f/cuda-project/mesh-dist/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/f/cuda-project/mesh-dist /home/f/cuda-project/mesh-dist /home/f/cuda-project/mesh-dist/build /home/f/cuda-project/mesh-dist/build /home/f/cuda-project/mesh-dist/build/CMakeFiles/copy_data.dir/DependInfo.cmake "--color=$(COLOR)"
 .PHONY : CMakeFiles/copy_data.dir/depend
 

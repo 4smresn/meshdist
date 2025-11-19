@@ -53,10 +53,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/f/cuda-project/test
+CMAKE_SOURCE_DIR = /home/f/cuda-project/mesh-dist
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/f/cuda-project/test/build
+CMAKE_BINARY_DIR = /home/f/cuda-project/mesh-dist/build
 
 # Utility rule file for copy_imgui.
 
@@ -67,9 +67,9 @@ include CMakeFiles/copy_imgui.dir/compiler_depend.make
 include CMakeFiles/copy_imgui.dir/progress.make
 
 CMakeFiles/copy_imgui:
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/home/f/cuda-project/test/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Copying ImGui headers to case alias: Imgui/"
-	/usr/bin/cmake -E make_directory /home/f/cuda-project/test/build/Imgui
-	/usr/bin/cmake -E copy_directory /home/f/cuda-project/test/inc/IMGUI /home/f/cuda-project/test/build/Imgui
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/home/f/cuda-project/mesh-dist/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Copying ImGui headers to case alias: Imgui/"
+	/usr/bin/cmake -E make_directory /home/f/cuda-project/mesh-dist/build/Imgui
+	/usr/bin/cmake -E copy_directory /home/f/cuda-project/mesh-dist/inc/IMGUI /home/f/cuda-project/mesh-dist/build/Imgui
 
 copy_imgui: CMakeFiles/copy_imgui
 copy_imgui: CMakeFiles/copy_imgui.dir/build.make
@@ -84,6 +84,6 @@ CMakeFiles/copy_imgui.dir/clean:
 .PHONY : CMakeFiles/copy_imgui.dir/clean
 
 CMakeFiles/copy_imgui.dir/depend:
-	cd /home/f/cuda-project/test/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/f/cuda-project/test /home/f/cuda-project/test /home/f/cuda-project/test/build /home/f/cuda-project/test/build /home/f/cuda-project/test/build/CMakeFiles/copy_imgui.dir/DependInfo.cmake "--color=$(COLOR)"
+	cd /home/f/cuda-project/mesh-dist/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/f/cuda-project/mesh-dist /home/f/cuda-project/mesh-dist /home/f/cuda-project/mesh-dist/build /home/f/cuda-project/mesh-dist/build /home/f/cuda-project/mesh-dist/build/CMakeFiles/copy_imgui.dir/DependInfo.cmake "--color=$(COLOR)"
 .PHONY : CMakeFiles/copy_imgui.dir/depend
 

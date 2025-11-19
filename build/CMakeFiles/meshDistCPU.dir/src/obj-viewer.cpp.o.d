@@ -1,6 +1,7 @@
 CMakeFiles/meshDistCPU.dir/src/obj-viewer.cpp.o: \
- /home/f/cuda-project/test/src/obj-viewer.cpp /usr/include/stdc-predef.h \
- /home/f/cuda-project/meshDist-overlay/linux_compat.h \
+ /home/f/cuda-project/mesh-dist/src/obj-viewer.cpp \
+ /usr/include/stdc-predef.h \
+ /home/f/cuda-project/mesh-dist/src/linux_compat.h \
  /usr/include/c++/13/chrono /usr/include/c++/13/bits/requires_hosted.h \
  /usr/include/x86_64-linux-gnu/c++/13/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/13/bits/os_defines.h \
@@ -44,16 +45,16 @@ CMakeFiles/meshDistCPU.dir/src/obj-viewer.cpp.o: \
  /usr/include/c++/13/ext/numeric_traits.h \
  /usr/include/c++/13/bits/cpp_type_traits.h \
  /usr/include/c++/13/ext/type_traits.h \
- /home/f/cuda-project/test/build/Imgui/imgui.h \
- /home/f/cuda-project/test/build/Imgui/imconfig.h \
+ /home/f/cuda-project/mesh-dist/build/Imgui/imgui.h \
+ /home/f/cuda-project/mesh-dist/build/Imgui/imconfig.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/float.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdarg.h /usr/include/string.h \
  /usr/include/strings.h \
  /usr/include/x86_64-linux-gnu/bits/strings_fortified.h \
  /usr/include/x86_64-linux-gnu/bits/string_fortified.h \
  /usr/include/assert.h \
- /home/f/cuda-project/test/build/Imgui/imgui_impl_opengl3.h \
- /home/f/cuda-project/test/inc/GL/glh_glut.h \
+ /home/f/cuda-project/mesh-dist/build/Imgui/imgui_impl_opengl3.h \
+ /home/f/cuda-project/mesh-dist/inc/GL/glh_glut.h \
  /usr/include/c++/13/algorithm /usr/include/c++/13/bits/stl_algobase.h \
  /usr/include/c++/13/bits/functexcept.h \
  /usr/include/c++/13/bits/exception_defines.h \
@@ -113,9 +114,9 @@ CMakeFiles/meshDistCPU.dir/src/obj-viewer.cpp.o: \
  /usr/include/c++/13/bits/uses_allocator.h \
  /usr/include/c++/13/bits/uses_allocator_args.h /usr/include/c++/13/tuple \
  /usr/include/c++/13/bits/invoke.h \
- /home/f/cuda-project/test/inc/GL/glut.h /usr/include/GL/gl.h \
- /home/f/cuda-project/test/inc/GL/glext.h /usr/include/GL/glu.h \
- /home/f/cuda-project/test/inc/GL/glh_convenience.h \
+ /home/f/cuda-project/mesh-dist/inc/GL/glut.h /usr/include/GL/gl.h \
+ /home/f/cuda-project/mesh-dist/inc/GL/glext.h /usr/include/GL/glu.h \
+ /home/f/cuda-project/mesh-dist/inc/GL/glh_convenience.h \
  /usr/include/c++/13/iostream /usr/include/c++/13/ostream \
  /usr/include/c++/13/ios /usr/include/c++/13/iosfwd \
  /usr/include/c++/13/bits/stringfwd.h /usr/include/c++/13/bits/postypes.h \
@@ -188,7 +189,7 @@ CMakeFiles/meshDistCPU.dir/src/obj-viewer.cpp.o: \
  /usr/include/c++/13/bits/basic_ios.tcc \
  /usr/include/c++/13/bits/ostream.tcc /usr/include/c++/13/istream \
  /usr/include/c++/13/bits/istream.tcc \
- /home/f/cuda-project/test/inc/GL/glh_linear.h /usr/include/memory.h \
+ /home/f/cuda-project/mesh-dist/inc/GL/glh_linear.h /usr/include/memory.h \
  /usr/include/c++/13/math.h /usr/include/c++/13/cmath /usr/include/math.h \
  /usr/include/x86_64-linux-gnu/bits/math-vector.h \
  /usr/include/x86_64-linux-gnu/bits/libm-simd-decl-stubs.h \
@@ -211,5 +212,5 @@ CMakeFiles/meshDistCPU.dir/src/obj-viewer.cpp.o: \
  /usr/include/c++/13/tr1/poly_hermite.tcc \
  /usr/include/c++/13/tr1/poly_laguerre.tcc \
  /usr/include/c++/13/tr1/riemann_zeta.tcc \
- /home/f/cuda-project/test/inc/GL/glh_genext.h \
+ /home/f/cuda-project/mesh-dist/inc/GL/glh_genext.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/omp.h

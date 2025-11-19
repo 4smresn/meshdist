@@ -54,10 +54,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/f/cuda-project/test
+CMAKE_SOURCE_DIR = /home/f/cuda-project/mesh-dist
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/f/cuda-project/test/build
+CMAKE_BINARY_DIR = /home/f/cuda-project/mesh-dist/build
 
 #=============================================================================
 # Directory level rules for the build root directory
@@ -86,14 +86,14 @@ CMakeFiles/meshDistCPU.dir/all: CMakeFiles/copy_data.dir/all
 CMakeFiles/meshDistCPU.dir/all: CMakeFiles/copy_imgui.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/meshDistCPU.dir/build.make CMakeFiles/meshDistCPU.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/meshDistCPU.dir/build.make CMakeFiles/meshDistCPU.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/f/cuda-project/test/build/CMakeFiles --progress-num=3,4,5,6,7,8,9,10,11 "Built target meshDistCPU"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/f/cuda-project/mesh-dist/build/CMakeFiles --progress-num=3,4,5,6,7,8,9,10,11 "Built target meshDistCPU"
 .PHONY : CMakeFiles/meshDistCPU.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/meshDistCPU.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/f/cuda-project/test/build/CMakeFiles 11
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/f/cuda-project/mesh-dist/build/CMakeFiles 11
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/meshDistCPU.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/f/cuda-project/test/build/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/f/cuda-project/mesh-dist/build/CMakeFiles 0
 .PHONY : CMakeFiles/meshDistCPU.dir/rule
 
 # Convenience name for target.
@@ -112,14 +112,14 @@ CMakeFiles/meshDistCPU.dir/clean:
 CMakeFiles/copy_data.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/copy_data.dir/build.make CMakeFiles/copy_data.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/copy_data.dir/build.make CMakeFiles/copy_data.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/f/cuda-project/test/build/CMakeFiles --progress-num=1 "Built target copy_data"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/f/cuda-project/mesh-dist/build/CMakeFiles --progress-num=1 "Built target copy_data"
 .PHONY : CMakeFiles/copy_data.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/copy_data.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/f/cuda-project/test/build/CMakeFiles 1
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/f/cuda-project/mesh-dist/build/CMakeFiles 1
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/copy_data.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/f/cuda-project/test/build/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/f/cuda-project/mesh-dist/build/CMakeFiles 0
 .PHONY : CMakeFiles/copy_data.dir/rule
 
 # Convenience name for target.
@@ -138,14 +138,14 @@ CMakeFiles/copy_data.dir/clean:
 CMakeFiles/copy_imgui.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/copy_imgui.dir/build.make CMakeFiles/copy_imgui.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/copy_imgui.dir/build.make CMakeFiles/copy_imgui.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/f/cuda-project/test/build/CMakeFiles --progress-num=2 "Built target copy_imgui"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/f/cuda-project/mesh-dist/build/CMakeFiles --progress-num=2 "Built target copy_imgui"
 .PHONY : CMakeFiles/copy_imgui.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/copy_imgui.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/f/cuda-project/test/build/CMakeFiles 1
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/f/cuda-project/mesh-dist/build/CMakeFiles 1
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/copy_imgui.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/f/cuda-project/test/build/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/f/cuda-project/mesh-dist/build/CMakeFiles 0
 .PHONY : CMakeFiles/copy_imgui.dir/rule
 
 # Convenience name for target.

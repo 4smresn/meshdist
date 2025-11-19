@@ -1,4 +1,4 @@
-# Install script for directory: /home/f/cuda-project/test
+# Install script for directory: /home/f/cuda-project/mesh-dist
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
@@ -50,5 +50,5 @@ endif()
 
 string(REPLACE ";" "\n" CMAKE_INSTALL_MANIFEST_CONTENT
        "${CMAKE_INSTALL_MANIFEST_FILES}")
-file(WRITE "/home/f/cuda-project/test/build/${CMAKE_INSTALL_MANIFEST}"
+file(WRITE "/home/f/cuda-project/mesh-dist/build/${CMAKE_INSTALL_MANIFEST}"
      "${CMAKE_INSTALL_MANIFEST_CONTENT}")

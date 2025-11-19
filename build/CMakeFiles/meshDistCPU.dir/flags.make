@@ -4,7 +4,7 @@
 # compile CXX with /usr/bin/c++
 CXX_DEFINES = -DMESH_DIST_CPU_ONLY -DUSE_CUDA -DUSE_OMP
 
-CXX_INCLUDES = -I/home/f/cuda-project/test/inc -I/home/f/cuda-project/test/inc/GL -I/home/f/cuda-project/test/inc/IMGUI -I/home/f/cuda-project/test/build -isystem /usr/local/cuda/targets/x86_64-linux/include
+CXX_INCLUDES = -I/home/f/cuda-project/mesh-dist/inc -I/home/f/cuda-project/mesh-dist/inc/GL -I/home/f/cuda-project/mesh-dist/inc/IMGUI -I/home/f/cuda-project/mesh-dist/build -isystem /usr/local/cuda/targets/x86_64-linux/include
 
-CXX_FLAGS = -D__forceinline=inline -include /home/f/cuda-project/meshDist-overlay/linux_compat.h -O3 -DNDEBUG -std=c++17 -Wall -Wextra -Wno-unused-parameter -fopenmp
+CXX_FLAGS = -D__forceinline=inline -include /home/f/cuda-project/mesh-dist/src/linux_compat.h -O3 -DNDEBUG -std=c++17 -Wall -Wextra -Wno-unused-parameter -fopenmp
 

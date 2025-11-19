@@ -1,6 +1,6 @@
 CMakeFiles/meshDistCPU.dir/src/crigid.cpp.o: \
- /home/f/cuda-project/test/src/crigid.cpp /usr/include/stdc-predef.h \
- /home/f/cuda-project/meshDist-overlay/linux_compat.h \
+ /home/f/cuda-project/mesh-dist/src/crigid.cpp /usr/include/stdc-predef.h \
+ /home/f/cuda-project/mesh-dist/src/linux_compat.h \
  /usr/include/c++/13/chrono /usr/include/c++/13/bits/requires_hosted.h \
  /usr/include/x86_64-linux-gnu/c++/13/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/13/bits/os_defines.h \
@@ -44,7 +44,7 @@ CMakeFiles/meshDistCPU.dir/src/crigid.cpp.o: \
  /usr/include/c++/13/ext/numeric_traits.h \
  /usr/include/c++/13/bits/cpp_type_traits.h \
  /usr/include/c++/13/ext/type_traits.h /usr/include/GL/gl.h \
- /home/f/cuda-project/test/inc/GL/glext.h /usr/include/stdio.h \
+ /home/f/cuda-project/mesh-dist/inc/GL/glext.h /usr/include/stdio.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdarg.h \
  /usr/include/x86_64-linux-gnu/bits/types/__fpos_t.h \
  /usr/include/x86_64-linux-gnu/bits/types/__mbstate_t.h \
@@ -62,8 +62,8 @@ CMakeFiles/meshDistCPU.dir/src/crigid.cpp.o: \
  /usr/include/strings.h \
  /usr/include/x86_64-linux-gnu/bits/strings_fortified.h \
  /usr/include/x86_64-linux-gnu/bits/string_fortified.h \
- /home/f/cuda-project/test/src/crigid.h \
- /home/f/cuda-project/test/inc/vec3f.h /usr/include/c++/13/math.h \
+ /home/f/cuda-project/mesh-dist/src/crigid.h \
+ /home/f/cuda-project/mesh-dist/inc/vec3f.h /usr/include/c++/13/math.h \
  /usr/include/c++/13/cmath /usr/include/math.h \
  /usr/include/x86_64-linux-gnu/bits/math-vector.h \
  /usr/include/x86_64-linux-gnu/bits/libm-simd-decl-stubs.h \
@@ -193,8 +193,8 @@ CMakeFiles/meshDistCPU.dir/src/crigid.cpp.o: \
  /usr/include/c++/13/bits/locale_facets.tcc \
  /usr/include/c++/13/bits/basic_ios.tcc \
  /usr/include/c++/13/bits/ostream.tcc \
- /home/f/cuda-project/test/inc/forceline.h \
- /home/f/cuda-project/test/inc/real.h \
+ /home/f/cuda-project/mesh-dist/inc/forceline.h \
+ /home/f/cuda-project/mesh-dist/inc/real.h \
  /usr/local/cuda/targets/x86_64-linux/include/cuda_runtime.h \
  /usr/local/cuda/targets/x86_64-linux/include/crt/host_config.h \
  /usr/local/cuda/targets/x86_64-linux/include/builtin_types.h \
@@ -220,24 +220,26 @@ CMakeFiles/meshDistCPU.dir/src/crigid.cpp.o: \
  /usr/local/cuda/targets/x86_64-linux/include/vector_functions.h \
  /usr/local/cuda/targets/x86_64-linux/include/vector_functions.hpp \
  /usr/include/c++/13/utility /usr/include/c++/13/bits/stl_relops.h \
- /usr/include/assert.h /home/f/cuda-project/test/inc/mat3f.h \
- /home/f/cuda-project/test/inc/quaternion.h /usr/include/c++/13/algorithm \
- /usr/include/c++/13/bits/stl_algo.h \
+ /usr/include/assert.h /home/f/cuda-project/mesh-dist/inc/mat3f.h \
+ /home/f/cuda-project/mesh-dist/inc/quaternion.h \
+ /usr/include/c++/13/algorithm /usr/include/c++/13/bits/stl_algo.h \
  /usr/include/c++/13/bits/algorithmfwd.h \
  /usr/include/c++/13/bits/stl_heap.h \
  /usr/include/c++/13/bits/uniform_int_dist.h \
  /usr/include/c++/13/bits/stl_tempbuf.h \
  /usr/include/c++/13/pstl/glue_algorithm_defs.h \
  /usr/include/c++/13/pstl/execution_defs.h \
- /home/f/cuda-project/test/inc/transf.h \
- /home/f/cuda-project/test/inc/tri.h /home/f/cuda-project/test/inc/box.h \
- /home/f/cuda-project/test/inc/aabb.h \
+ /home/f/cuda-project/mesh-dist/inc/transf.h \
+ /home/f/cuda-project/mesh-dist/inc/tri.h \
+ /home/f/cuda-project/mesh-dist/inc/box.h \
+ /home/f/cuda-project/mesh-dist/inc/aabb.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/float.h \
  /usr/include/c++/13/vector /usr/include/c++/13/bits/stl_uninitialized.h \
  /usr/include/c++/13/bits/stl_vector.h \
  /usr/include/c++/13/bits/stl_bvector.h \
- /usr/include/c++/13/bits/vector.tcc /home/f/cuda-project/test/inc/pair.h \
- /usr/include/c++/13/set /usr/include/c++/13/bits/stl_tree.h \
+ /usr/include/c++/13/bits/vector.tcc \
+ /home/f/cuda-project/mesh-dist/inc/pair.h /usr/include/c++/13/set \
+ /usr/include/c++/13/bits/stl_tree.h \
  /usr/include/c++/13/ext/aligned_buffer.h \
  /usr/include/c++/13/bits/node_handle.h \
  /usr/include/c++/13/bits/stl_set.h \
