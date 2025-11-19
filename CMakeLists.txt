@@ -15,6 +15,7 @@ set(SRC_FILES
     ${CMAKE_SOURCE_DIR}/src/obj-viewer.cpp
     ${CMAKE_SOURCE_DIR}/src/cmodel.cpp
     ${CMAKE_SOURCE_DIR}/src/crigid.cpp
+    ${CMAKE_SOURCE_DIR}/src/gpu_distance.cu
 
     # ImGui 源
     ${CMAKE_SOURCE_DIR}/inc/IMGUI/imgui.cpp
@@ -39,7 +40,7 @@ target_include_directories(meshDistCPU PRIVATE
 )
 
 # CPU-only 宏，避免无 CUDA 环境包含 cuda_runtime.h
-target_compile_definitions(meshDistCPU PRIVATE MESH_DIST_CPU_ONLY)
+target_compile_definitions(meshDistCPU PRIVATE MESH_DIST_CPU_ONLY __forceinline=inline PROF)
 
 # 编译告警
 if(MSVC)
@@ -160,3 +161,4 @@ set_target_properties(meshDistCPU PROPERTIES
  target_include_directories(meshDistCPU PRIVATE ${CUDAToolkit_INCLUDE_DIRS})
  target_link_libraries(meshDistCPU PRIVATE CUDA::cudart)
  target_compile_definitions(meshDistCPU PRIVATE USE_CUDA)
+ set_target_properties(meshDistCPU PROPERTIES CUDA_SEPARABLE_COMPILATION ON)

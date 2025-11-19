@@ -323,6 +323,30 @@ src/crigid.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/meshDistCPU.dir/build.make CMakeFiles/meshDistCPU.dir/src/crigid.cpp.s
 .PHONY : src/crigid.cpp.s
 
+src/gpu_distance.o: src/gpu_distance.cu.o
+.PHONY : src/gpu_distance.o
+
+# target to build an object file
+src/gpu_distance.cu.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/meshDistCPU.dir/build.make CMakeFiles/meshDistCPU.dir/src/gpu_distance.cu.o
+.PHONY : src/gpu_distance.cu.o
+
+src/gpu_distance.i: src/gpu_distance.cu.i
+.PHONY : src/gpu_distance.i
+
+# target to preprocess a source file
+src/gpu_distance.cu.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/meshDistCPU.dir/build.make CMakeFiles/meshDistCPU.dir/src/gpu_distance.cu.i
+.PHONY : src/gpu_distance.cu.i
+
+src/gpu_distance.s: src/gpu_distance.cu.s
+.PHONY : src/gpu_distance.s
+
+# target to generate assembly for a file
+src/gpu_distance.cu.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/meshDistCPU.dir/build.make CMakeFiles/meshDistCPU.dir/src/gpu_distance.cu.s
+.PHONY : src/gpu_distance.cu.s
+
 src/obj-viewer.o: src/obj-viewer.cpp.o
 .PHONY : src/obj-viewer.o
 
@@ -379,6 +403,9 @@ help:
 	@echo "... src/crigid.o"
 	@echo "... src/crigid.i"
 	@echo "... src/crigid.s"
+	@echo "... src/gpu_distance.o"
+	@echo "... src/gpu_distance.i"
+	@echo "... src/gpu_distance.s"
 	@echo "... src/obj-viewer.o"
 	@echo "... src/obj-viewer.i"
 	@echo "... src/obj-viewer.s"

@@ -1,0 +1,1 @@
+-I"/home/f/cuda-project/mesh-dist/inc" -I"/home/f/cuda-project/mesh-dist/inc/GL" -I"/home/f/cuda-project/mesh-dist/inc/IMGUI" -I"/home/f/cuda-project/mesh-dist/build" -isystem "/usr/local/cuda/targets/x86_64-linux/include"

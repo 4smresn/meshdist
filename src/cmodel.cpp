@@ -32,11 +32,17 @@
 #include <stdio.h>
 #include <omp.h>
 #include <mutex>
+#include <limits>
+#include <queue>
+#include <algorithm>
+#include <cmath>
+#include <numeric>
 
 using namespace std;
 
 // mutex to lock critical region
 std::mutex mylock;
+static std::mutex g_distMutex;
 
 #ifdef PROF
 //#if defined(PROF) || defined(GPU)
@@ -472,10 +478,21 @@ bool dynamicModel(char*, bool, bool) {
 	return true;
 }
 
-REAL check(kmesh* m1, kmesh* m2, const transf& trfA, const transf& trfB, std::vector<id_pair>& pairs)
+REAL check(kmesh* m1, kmesh* m2, const transf& trfA, const transf& trfB, std::vector<id_pair>& pairs, int mode)
 {
 	const transf trfA2B = trfB.inverse() * trfA;
-	return	m1->distNaive(m2, trfA2B, pairs);
+	switch (mode) {
+	case 0:
+		return m1->distNaiveSerial(m2, trfA2B, pairs);
+	case 1:
+		return m1->distNaiveParallel(m2, trfA2B, pairs);
+#ifdef USE_CUDA
+	case 2:
+		return m1->distNaiveGPU(m2, trfA2B, pairs);
+#endif
+	default:
+		return m1->distNaiveParallel(m2, trfA2B, pairs);
+	}
 }
 
 void checkDistance(int mode)
@@ -491,7 +508,7 @@ void checkDistance(int mode)
 	kmesh* m1 = bodyA->getMesh();
 	kmesh* m2 = bodyB->getMesh();
 	tstart = omp_get_wtime();
-	float dist = check(m1, m2, trfA, trfB, g_scene.cdPairs);
+	float dist = check(m1, m2, trfA, trfB, g_scene.cdPairs, mode);
 	tdelta = omp_get_wtime() - tstart;
 
 	printf("MinDistance = %f (%zd pairs) at %2.5f s\n", sqrt(dist), g_scene.cdPairs.size(), tdelta);
@@ -516,36 +533,233 @@ void checkDistance(int mode)
 	return;
 }
 
-#include <omp.h>
-#include <mutex>
-std::mutex mtx;
+REAL kmesh::distNaiveSerial(const kmesh* other, const transf& trf, std::vector<id_pair>& rets)
+{
+	return distBVH(other, trf, rets);
+}
+
+REAL kmesh::distNaiveParallel(const kmesh* other, const transf& trf, std::vector<id_pair>& rets)
+{
+	return distBVH(other, trf, rets);
+}
 
 REAL kmesh::distNaive(const kmesh* other, const transf& trf, std::vector<id_pair>& rets)
 {
-	REAL min_dist = 1e10;
+	return distNaiveParallel(other, trf, rets);
+}
 
-#pragma omp parallel for
-	for (int j = 0; j < _num_vtx; j++) {
-		vec3f v1 = _vtxs[j];
-		vec3f v11 = trf.getVertex(v1);
+static inline double aabbDistanceSquared(const aabb& a, const aabb& b)
+{
+	double dist = 0.0;
+	for (int axis = 0; axis < 3; ++axis) {
+		double delta = 0.0;
+		if (a._max[axis] < b._min[axis]) {
+			delta = b._min[axis] - a._max[axis];
+		} else if (b._max[axis] < a._min[axis]) {
+			delta = a._min[axis] - b._max[axis];
+		}
+		dist += delta * delta;
+	}
+	return dist;
+}
 
-		for (int i = 0; i < other->_num_vtx; i++) {
-			vec3f v0 = other->_vtxs[i];
+void kmesh::buildBVH() const
+{
+	if (_bvhBuilt || _num_vtx == 0) {
+		return;
+	}
+	_bvhIndices.resize(_num_vtx);
+	std::iota(_bvhIndices.begin(), _bvhIndices.end(), 0u);
+	_bvhNodes.clear();
+	_bvhNodes.reserve(_num_vtx * 2);
+	buildBVHRecursive(0, _num_vtx);
+	_bvhBuilt = true;
+	_gpuBVHDirty = true;
+}
 
-			REAL d = (v11 - v0).squareLength();
-			if (d < min_dist) {
+unsigned int kmesh::buildBVHRecursive(unsigned int start, unsigned int end) const
+{
+	const unsigned int nodeIndex = static_cast<unsigned int>(_bvhNodes.size());
+	_bvhNodes.push_back(BVHNode{});
+	BVHNode& node = _bvhNodes.back();
+	node.start = start;
+	node.count = end - start;
+	node.left = -1;
+	node.right = -1;
+	node.bbox.init();
 
-				std::lock_guard<std::mutex> lock(mtx);
-				min_dist = d;
-				rets.clear();
-				rets.push_back(id_pair(j, i, false));
+	for (unsigned int i = start; i < end; ++i) {
+		node.bbox += _vtxs[_bvhIndices[i]];
+	}
+
+	if (node.count <= BVH_LEAF_SIZE || end - start <= 1) {
+		return nodeIndex;
+	}
+
+	const vec3f extent = node.bbox._max - node.bbox._min;
+	int axis = 0;
+	if (extent.y > extent.x) axis = 1;
+	if (extent.z > extent[axis]) axis = 2;
+
+	const unsigned int mid = start + node.count / 2;
+	std::nth_element(_bvhIndices.begin() + start,
+	                 _bvhIndices.begin() + mid,
+	                 _bvhIndices.begin() + end,
+	                 [axis, this](unsigned int lhs, unsigned int rhs) {
+		                 return _vtxs[lhs][axis] < _vtxs[rhs][axis];
+	                 });
+
+	node.left = static_cast<int>(buildBVHRecursive(start, mid));
+	node.right = static_cast<int>(buildBVHRecursive(mid, end));
+	return nodeIndex;
+}
+
+void kmesh::uploadBVHToDevice() const
+{
+	if (!_bvhBuilt || _bvhNodes.empty()) {
+		return;
+	}
+	if (!_gpuBVHDirty && _gpuBVH.nodeCount == _bvhNodes.size() && _gpuBVH.indexCount == _bvhIndices.size()) {
+		return;
+	}
+
+	if (_gpuBVH.nodes) {
+		cudaFree(_gpuBVH.nodes);
+		_gpuBVH.nodes = nullptr;
+	}
+	if (_gpuBVH.indices) {
+		cudaFree(_gpuBVH.indices);
+		_gpuBVH.indices = nullptr;
+	}
+
+	std::vector<DeviceBVHNode> tempNodes(_bvhNodes.size());
+	for (size_t i = 0; i < _bvhNodes.size(); ++i) {
+		tempNodes[i]._min = _bvhNodes[i].bbox._min;
+		tempNodes[i]._max = _bvhNodes[i].bbox._max;
+		tempNodes[i].left = _bvhNodes[i].left;
+		tempNodes[i].right = _bvhNodes[i].right;
+		tempNodes[i].start = _bvhNodes[i].start;
+		tempNodes[i].count = _bvhNodes[i].count;
+	}
+
+	const size_t nodesBytes = sizeof(DeviceBVHNode) * tempNodes.size();
+	if (cudaMalloc(reinterpret_cast<void**>(&_gpuBVH.nodes), nodesBytes) != cudaSuccess) {
+		_gpuBVH.nodes = nullptr;
+		return;
+	}
+	if (cudaMemcpy(_gpuBVH.nodes, tempNodes.data(), nodesBytes, cudaMemcpyHostToDevice) != cudaSuccess) {
+		cudaFree(_gpuBVH.nodes);
+		_gpuBVH.nodes = nullptr;
+		return;
+	}
+
+	const size_t indicesBytes = sizeof(unsigned int) * _bvhIndices.size();
+	if (cudaMalloc(reinterpret_cast<void**>(&_gpuBVH.indices), indicesBytes) != cudaSuccess) {
+		cudaFree(_gpuBVH.nodes);
+		_gpuBVH.nodes = nullptr;
+		return;
+	}
+	if (cudaMemcpy(_gpuBVH.indices, _bvhIndices.data(), indicesBytes, cudaMemcpyHostToDevice) != cudaSuccess) {
+		cudaFree(_gpuBVH.nodes);
+		cudaFree(_gpuBVH.indices);
+		_gpuBVH.nodes = nullptr;
+		_gpuBVH.indices = nullptr;
+		return;
+	}
+
+	_gpuBVH.nodeCount = static_cast<unsigned int>(tempNodes.size());
+	_gpuBVH.indexCount = static_cast<unsigned int>(_bvhIndices.size());
+	_gpuBVHDirty = false;
+}
+
+const kmesh::DeviceBVH& kmesh::getDeviceBVH() const
+{
+	buildBVH();
+	uploadBVHToDevice();
+	return _gpuBVH;
+}
+
+REAL kmesh::distBVH(const kmesh* other, const transf& trf, std::vector<id_pair>& rets) const
+{
+	rets.clear();
+	buildBVH();
+	other->buildBVH();
+	if (_bvhNodes.empty() || other->_bvhNodes.empty()) {
+		return std::numeric_limits<REAL>::max();
+	}
+
+	struct Pair {
+		double cost;
+		unsigned int nodeA;
+		unsigned int nodeB;
+	};
+	auto cmp = [](const Pair& lhs, const Pair& rhs) { return lhs.cost > rhs.cost; };
+	std::priority_queue<Pair, std::vector<Pair>, decltype(cmp)> queue(cmp);
+
+	const auto evaluatePair = [&](unsigned int idxA, unsigned int idxB) {
+		aabb boxA = _bvhNodes[idxA].bbox.transformed(trf);
+		const aabb& boxB = other->_bvhNodes[idxB].bbox;
+		return aabbDistanceSquared(boxA, boxB);
+	};
+
+	queue.push(Pair{ evaluatePair(0, 0), 0u, 0u });
+	REAL best = std::numeric_limits<REAL>::max();
+
+	const auto enqueuePair = [&](int idxA, int idxB) {
+		if (idxA < 0 || idxB < 0) {
+			return;
+		}
+		queue.push(Pair{ evaluatePair(static_cast<unsigned int>(idxA), static_cast<unsigned int>(idxB)),
+			static_cast<unsigned int>(idxA),
+			static_cast<unsigned int>(idxB) });
+	};
+
+	while (!queue.empty()) {
+		Pair current = queue.top();
+		queue.pop();
+
+		if (current.cost > best) {
+			break;
+		}
+
+		const BVHNode& nodeA = _bvhNodes[current.nodeA];
+		const BVHNode& nodeB = other->_bvhNodes[current.nodeB];
+		const bool leafA = nodeA.left < 0;
+		const bool leafB = nodeB.left < 0;
+
+		if (leafA && leafB) {
+			for (unsigned int i = 0; i < nodeA.count; ++i) {
+				const unsigned int idxA = _bvhIndices[nodeA.start + i];
+				const vec3f aTransformed = trf.getVertex(_vtxs[idxA]);
+				for (unsigned int j = 0; j < nodeB.count; ++j) {
+					const unsigned int idxB = other->_bvhIndices[nodeB.start + j];
+					const vec3f& bPoint = other->_vtxs[idxB];
+					const REAL d = (aTransformed - bPoint).squareLength();
+					if (d < best) {
+						best = d;
+						rets.clear();
+						rets.push_back(id_pair(idxA, idxB, false));
+					} else if (fabs(d - best) <= 1e-12 * (best > 1.0 ? best : 1.0)) {
+						rets.push_back(id_pair(idxA, idxB, false));
+					}
+				}
 			}
-			else if (d == min_dist) {
-				std::lock_guard<std::mutex> lock(mtx);
-				rets.push_back(id_pair(j, i, false));
-			}
+			continue;
+		}
+
+		if (leafA) {
+			enqueuePair(static_cast<int>(current.nodeA), nodeB.left);
+			enqueuePair(static_cast<int>(current.nodeA), nodeB.right);
+		} else if (leafB) {
+			enqueuePair(nodeA.left, static_cast<int>(current.nodeB));
+			enqueuePair(nodeA.right, static_cast<int>(current.nodeB));
+		} else {
+			enqueuePair(nodeA.left, nodeB.left);
+			enqueuePair(nodeA.left, nodeB.right);
+			enqueuePair(nodeA.right, nodeB.left);
+			enqueuePair(nodeA.right, nodeB.right);
 		}
 	}
 
-	return min_dist;
+	return best;
 }

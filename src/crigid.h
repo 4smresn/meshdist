@@ -49,6 +49,7 @@ public:
 	unsigned int _num_tri;
 	tri3f* _tris;
 	vec3f* _vtxs;
+	mutable vec3f* _gpuVtxs;
 
 	vec3f* _fnrms;
 	vec3f* _nrms;
@@ -56,12 +57,45 @@ public:
 	aabb _bx;
 	int _dl;
 
+	struct BVHNode {
+		aabb bbox;
+		int left;
+		int right;
+		unsigned int start;
+		unsigned int count;
+	};
+	struct DeviceBVHNode {
+		vec3f _min;
+		vec3f _max;
+		int left;
+		int right;
+		unsigned int start;
+		unsigned int count;
+	};
+	struct DeviceBVH {
+		DeviceBVHNode* nodes = nullptr;
+		unsigned int nodeCount = 0;
+		unsigned int* indices = nullptr;
+		unsigned int indexCount = 0;
+	};
+	mutable std::vector<BVHNode> _bvhNodes;
+	mutable std::vector<unsigned int> _bvhIndices;
+	mutable bool _bvhBuilt = false;
+	static constexpr unsigned int BVH_LEAF_SIZE = 8;
+	mutable DeviceBVH _gpuBVH;
+	mutable bool _gpuBVHDirty = true;
+
+	void buildBVH() const;
+	unsigned int buildBVHRecursive(unsigned int start, unsigned int end) const;
+	void uploadBVHToDevice() const;
+
 public:
 	__host__ __device__ kmesh(unsigned int numVtx, unsigned int numTri, tri3f* tris, vec3f* vtxs, bool cyl) {
 		_num_vtx = numVtx;
 		_num_tri = numTri;
 		_tris = tris;
 		_vtxs = vtxs;
+		_gpuVtxs = nullptr;
 
 		_fnrms = nullptr;
 		_nrms = nullptr;
@@ -82,15 +116,40 @@ public:
 			delete[] _nrms;
 		if (_bxs != nullptr)
 			delete[] _bxs;
+		if (_gpuVtxs) {
+			cudaFree(_gpuVtxs);
+		}
+		if (_gpuBVH.nodes) {
+			cudaFree(_gpuBVH.nodes);
+		}
+		if (_gpuBVH.indices) {
+			cudaFree(_gpuBVH.indices);
+		}
 		destroyDL();
 	}
 
 	__host__ __device__ unsigned int getNbVertices() const { return _num_vtx; }
 	__host__ __device__ unsigned int getNbFaces() const { return _num_tri; }
 	__host__ __device__ vec3f* getVtxs() const { return _vtxs; }
+	__host__ vec3f* getDeviceVertices() const {
+		if (_gpuVtxs == nullptr) {
+			const size_t bytes = sizeof(vec3f) * static_cast<size_t>(_num_vtx);
+			if (cudaMalloc(reinterpret_cast<void**>(&_gpuVtxs), bytes) != cudaSuccess) {
+				_gpuVtxs = nullptr;
+				return nullptr;
+			}
+			if (cudaMemcpy(_gpuVtxs, _vtxs, bytes, cudaMemcpyHostToDevice) != cudaSuccess) {
+				cudaFree(_gpuVtxs);
+				_gpuVtxs = nullptr;
+				return nullptr;
+			}
+		}
+		return _gpuVtxs;
+	}
 	__host__ __device__ vec3f* getNrms() const { return _nrms; }
 	__host__ __device__ vec3f* getFNrms() const { return _fnrms; }
 	__host__ __device__ tri3f* getTris() const { return _tris; }
+	const DeviceBVH& getDeviceBVH() const;
 
 	// calc norms, and prepare for display ...
 	__host__ __device__ void updateNrms();
@@ -125,6 +184,12 @@ public:
 
 
 	REAL distNaive(const kmesh* other, const transf& trf, std::vector<id_pair>& rets);
+	REAL distNaiveSerial(const kmesh* other, const transf& trf, std::vector<id_pair>& rets);
+	REAL distNaiveParallel(const kmesh* other, const transf& trf, std::vector<id_pair>& rets);
+	REAL distBVH(const kmesh* other, const transf& trf, std::vector<id_pair>& rets) const;
+#ifdef USE_CUDA
+	REAL distNaiveGPU(const kmesh* other, const transf& trf, std::vector<id_pair>& rets);
+#endif
 
 private:
 };
