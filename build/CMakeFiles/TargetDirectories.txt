@@ -1,5 +1,0 @@
-/home/f/cuda-project/mesh-dist/build/CMakeFiles/meshDistCPU.dir
-/home/f/cuda-project/mesh-dist/build/CMakeFiles/copy_data.dir
-/home/f/cuda-project/mesh-dist/build/CMakeFiles/copy_imgui.dir
-/home/f/cuda-project/mesh-dist/build/CMakeFiles/edit_cache.dir
-/home/f/cuda-project/mesh-dist/build/CMakeFiles/rebuild_cache.dir

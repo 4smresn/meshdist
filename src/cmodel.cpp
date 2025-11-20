@@ -535,12 +535,63 @@ void checkDistance(int mode)
 
 REAL kmesh::distNaiveSerial(const kmesh* other, const transf& trf, std::vector<id_pair>& rets)
 {
-	return distBVH(other, trf, rets);
+	rets.clear();
+	if (_num_vtx == 0 || other->_num_vtx == 0) {
+		return std::numeric_limits<REAL>::max();
+	}
+
+	REAL min_dist = std::numeric_limits<REAL>::max();
+
+	for (unsigned int j = 0; j < _num_vtx; j++) {
+		vec3f v11 = trf.getVertex(_vtxs[j]);
+
+		for (unsigned int i = 0; i < other->_num_vtx; i++) {
+			REAL d = (v11 - other->_vtxs[i]).squareLength();
+			if (d < min_dist) {
+				min_dist = d;
+				rets.clear();
+				rets.push_back(id_pair(j, i, false));
+			} else if (d == min_dist) {
+				rets.push_back(id_pair(j, i, false));
+			}
+		}
+	}
+
+	return min_dist;
 }
 
 REAL kmesh::distNaiveParallel(const kmesh* other, const transf& trf, std::vector<id_pair>& rets)
 {
-	return distBVH(other, trf, rets);
+	rets.clear();
+	if (_num_vtx == 0 || other->_num_vtx == 0) {
+		return std::numeric_limits<REAL>::max();
+	}
+
+	REAL min_dist = std::numeric_limits<REAL>::max();
+
+#pragma omp parallel for
+	for (int j = 0; j < static_cast<int>(_num_vtx); j++) {
+		vec3f v11 = trf.getVertex(_vtxs[j]);
+
+		for (int i = 0; i < static_cast<int>(other->_num_vtx); i++) {
+			REAL d = (v11 - other->_vtxs[i]).squareLength();
+			if (d < min_dist) {
+				std::lock_guard<std::mutex> lock(g_distMutex);
+				if (d < min_dist) {
+					min_dist = d;
+					rets.clear();
+					rets.push_back(id_pair(j, i, false));
+				}
+			} else if (d == min_dist) {
+				std::lock_guard<std::mutex> lock(g_distMutex);
+				if (d == min_dist) {
+					rets.push_back(id_pair(j, i, false));
+				}
+			}
+		}
+	}
+
+	return min_dist;
 }
 
 REAL kmesh::distNaive(const kmesh* other, const transf& trf, std::vector<id_pair>& rets)

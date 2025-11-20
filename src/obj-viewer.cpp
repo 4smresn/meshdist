@@ -462,11 +462,23 @@ void display() {
 #ifdef PROF
 int main(int argc, char** argv) {
 	if (argc < 3) {
-		printf("usage: %s model1.obj model2\n", argv[0]);
+		printf("usage: %s model1.obj model2.obj [-m 0|1|2]\n", argv[0]);
 		return -1;
 	}
 
-	initModel(argv[1], argv[2]);
+	int argi = 1;
+	const char* modelA = argv[argi++];
+	const char* modelB = argv[argi++];
+	while (argi < argc) {
+		if (strcmp(argv[argi], "-m") == 0 && argi + 1 < argc) {
+			checkType = std::clamp(atoi(argv[argi + 1]), 0, 2);
+			argi += 2;
+		} else {
+			break;
+		}
+	}
+
+	initModel(modelA, modelB);
 
 	totalQuery = 0;
 	verb = false;
